@@ -1,0 +1,81 @@
+<div class="home-page">
+  <section class="home-hero panel">
+    <div class="home-hero__content">
+      <span class="home-hero__badge">Bem-vindo</span>
+      <h2>Olá! Esta é a sua Agenda de Contatos</h2>
+      <p>
+        Organize e gerencie seus contatos de forma prática. Cadastre nomes, telefones e e-mails,
+        edite informações quando precisar e mantenha tudo sempre à mão.
+      </p>
+
+      <a routerLink="/contatos" class="btn btn-primary home-hero__cta">
+        <span class="material-symbols-outlined" aria-hidden="true">contacts</span>
+        Acessar contatos
+      </a>
+    </div>
+
+    <div class="home-hero__visual" aria-hidden="true">
+      <span class="material-symbols-outlined">contact_mail</span>
+    </div>
+  </section>
+
+  <section class="home-stats">
+    <article class="panel home-stat-card">
+      <div class="home-stat-card__icon">
+        <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+      </div>
+      <div>
+        <p class="home-stat-card__value">{{ contacts().length }}</p>
+        <p class="home-stat-card__label">
+          {{ contacts().length === 1 ? 'Contato cadastrado' : 'Contatos cadastrados' }}
+        </p>
+      </div>
+    </article>
+
+    <article class="panel home-stat-card">
+      <div class="home-stat-card__icon home-stat-card__icon--secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+      </div>
+      <div>
+        <p class="home-stat-card__value">3</p>
+        <p class="home-stat-card__label">Funcionalidades principais</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="home-features panel">
+    <header class="panel-header">
+      <div class="panel-header__icon">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+      </div>
+      <div class="panel-header__text">
+        <h2>O que você pode fazer</h2>
+        <p>Recursos disponíveis na aplicação para facilitar o seu dia a dia.</p>
+      </div>
+    </header>
+
+    <ul class="home-features__list">
+      <li>
+        <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+        <div>
+          <h3>Cadastrar contatos</h3>
+          <p>Adicione novos contatos com nome, telefone e e-mail.</p>
+        </div>
+      </li>
+      <li>
+        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+        <div>
+          <h3>Editar informações</h3>
+          <p>Atualize os dados sempre que houver alguma alteração.</p>
+        </div>
+      </li>
+      <li>
+        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+        <div>
+          <h3>Excluir contatos</h3>
+          <p>Remova contatos individualmente ou limpe toda a lista.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>

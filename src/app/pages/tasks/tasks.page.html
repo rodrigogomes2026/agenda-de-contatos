@@ -1,0 +1,71 @@
+<div class="tasks-page">
+  <section class="panel form-panel">
+    <app-task-form
+      [editingTask]="editingTask"
+      [contacts]="contacts()"
+      (save)="onSave($event)"
+      (cancelEdit)="onCancelEdit()"
+    />
+  </section>
+
+  <section class="panel tasks-panel">
+    <header class="tasks-panel__header">
+      <div class="panel-header panel-header--inline">
+        <div class="panel-header__icon">
+          <span class="material-symbols-outlined" aria-hidden="true">task</span>
+        </div>
+        <div class="panel-header__text">
+          <div class="tasks-panel__title-row">
+            <h2>Tarefas</h2>
+            <span class="badge">{{ tasks().length }}</span>
+          </div>
+          <p>Visualize e gerencie suas tarefas em lista ou no quadro Kanban.</p>
+        </div>
+      </div>
+
+      <div class="view-toggle" role="tablist" aria-label="Modo de visualização">
+        <button
+          type="button"
+          class="view-toggle__btn"
+          [class.view-toggle__btn--active]="viewMode === 'list'"
+          role="tab"
+          [attr.aria-selected]="viewMode === 'list'"
+          (click)="setViewMode('list')"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">view_list</span>
+          Lista
+        </button>
+        <button
+          type="button"
+          class="view-toggle__btn"
+          [class.view-toggle__btn--active]="viewMode === 'kanban'"
+          role="tab"
+          [attr.aria-selected]="viewMode === 'kanban'"
+          (click)="setViewMode('kanban')"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">view_kanban</span>
+          Kanban
+        </button>
+      </div>
+    </header>
+
+    @if (viewMode === 'list') {
+      <app-task-list-view
+        [tasks]="tasks()"
+        [contacts]="contacts()"
+        [editingTaskId]="editingTask?.id ?? null"
+        (edit)="onEdit($event)"
+        (remove)="onRemove($event)"
+        (statusChange)="onStatusChange($event)"
+      />
+    } @else {
+      <app-task-kanban-view
+        [tasks]="tasks()"
+        [contacts]="contacts()"
+        [editingTaskId]="editingTask?.id ?? null"
+        (edit)="onEdit($event)"
+        (statusChange)="onStatusChange($event)"
+      />
+    }
+  </section>
+</div>

@@ -1,0 +1,61 @@
+<form class="contact-form" [formGroup]="form" (ngSubmit)="submit()">
+  <header class="panel-header">
+    <div class="panel-header__icon">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ isEditing ? 'edit' : 'person_add' }}
+      </span>
+    </div>
+    <div class="panel-header__text">
+      <h2>{{ isEditing ? 'Editar contato' : 'Novo contato' }}</h2>
+      <p>{{ isEditing ? 'Atualize as informações do contato selecionado.' : 'Preencha os dados para cadastrar um novo contato.' }}</p>
+    </div>
+  </header>
+
+  <div class="field">
+    <label for="name">Nome completo</label>
+    <input id="name" type="text" formControlName="name" placeholder="Ex.: Maria Silva" />
+    @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+      <span class="error">Informe o nome.</span>
+    }
+    @if (form.controls.name.touched && form.controls.name.hasError('minlength')) {
+      <span class="error">O nome deve ter pelo menos 2 caracteres.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="phone">Telefone</label>
+    <input id="phone" type="tel" formControlName="phone" placeholder="Ex.: (11) 98765-4321" />
+    @if (form.controls.phone.touched && form.controls.phone.hasError('required')) {
+      <span class="error">Informe o telefone.</span>
+    }
+    @if (form.controls.phone.touched && form.controls.phone.hasError('pattern')) {
+      <span class="error">Informe um telefone válido.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" formControlName="email" placeholder="Ex.: maria@email.com" />
+    @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+      <span class="error">Informe o e-mail.</span>
+    }
+    @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+      <span class="error">Informe um e-mail válido.</span>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ isEditing ? 'save' : 'person_add' }}
+      </span>
+      {{ isEditing ? 'Salvar alterações' : 'Adicionar contato' }}
+    </button>
+    @if (isEditing) {
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        Cancelar
+      </button>
+    }
+  </div>
+</form>

@@ -1,0 +1,54 @@
+@if (tasks.length === 0) {
+  <div class="empty-state">
+    <span class="empty-state__icon material-symbols-outlined" aria-hidden="true">task_alt</span>
+    <p>Nenhuma tarefa cadastrada</p>
+    <span>Use o formulário ao lado para criar a primeira tarefa.</span>
+  </div>
+} @else {
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Descrição</th>
+          <th>Prazo</th>
+          <th>Responsável</th>
+          <th>Status</th>
+          <th class="actions-col">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of tasks; track task.id) {
+          <tr [class.editing]="task.id === editingTaskId">
+            <td class="task-title">{{ task.title }}</td>
+            <td class="task-description">{{ task.description }}</td>
+            <td>{{ task.deadline | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ getContactName(task.responsibleContactId) }}</td>
+            <td>
+              <select
+                class="status-select status-select--{{ task.status }}"
+                [ngModel]="task.status"
+                (ngModelChange)="onStatusChange(task.id, $event)"
+                aria-label="Alterar status da tarefa"
+              >
+                @for (option of statusOptions; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            </td>
+            <td class="actions-cell">
+              <button type="button" class="btn btn-icon btn-secondary" title="Editar" (click)="edit.emit(task)">
+                <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                Editar
+              </button>
+              <button type="button" class="btn btn-icon btn-danger" title="Excluir" (click)="remove.emit(task.id)">
+                <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                Excluir
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

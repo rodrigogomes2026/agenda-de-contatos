@@ -1,0 +1,93 @@
+@if (tasks.length === 0) {
+  <div class="empty-state">
+    <span class="empty-state__icon material-symbols-outlined" aria-hidden="true">view_kanban</span>
+    <p>Nenhuma tarefa no quadro</p>
+    <span>Crie tarefas para visualizá-las no formato Kanban.</span>
+  </div>
+} @else {
+  <p class="kanban-hint">
+    <span class="material-symbols-outlined" aria-hidden="true">drag_indicator</span>
+    Arraste as tarefas entre as colunas para alterar o status.
+  </p>
+
+  <div class="kanban-board">
+    @for (column of columns; track column.value) {
+      <section class="kanban-column kanban-column--{{ column.value }}">
+        <header class="kanban-column__header">
+          <h3>{{ column.label }}</h3>
+          <span class="kanban-column__count">{{ getTasksByStatus(column.value).length }}</span>
+        </header>
+
+        <div
+          class="kanban-column__body"
+          [class.kanban-column__body--drag-over]="dragOverColumn === column.value"
+          (dragover)="onDragOver($event)"
+          (dragenter)="onDragEnter(column.value)"
+          (dragleave)="onDragLeave($event, column.value)"
+          (drop)="onDrop($event, column.value)"
+        >
+          @for (task of getTasksByStatus(column.value); track task.id) {
+            <article
+              class="kanban-card"
+              [class.editing]="task.id === editingTaskId"
+              [class.kanban-card--dragging]="draggingTaskId === task.id"
+            >
+              <div class="kanban-card__header">
+                <div
+                  class="kanban-card__drag-handle"
+                  draggable="true"
+                  title="Arrastar para outra coluna"
+                  aria-label="Arrastar tarefa"
+                  (dragstart)="onDragStart($event, task)"
+                  (dragend)="onDragEnd()"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">drag_indicator</span>
+                </div>
+
+                <h4>{{ task.title }}</h4>
+
+                <button
+                  type="button"
+                  class="kanban-card__edit"
+                  title="Editar tarefa"
+                  draggable="false"
+                  (click)="edit.emit(task)"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                </button>
+              </div>
+
+              <p class="kanban-card__description">{{ task.description }}</p>
+
+              <dl class="kanban-card__meta">
+                <div>
+                  <dt>Prazo</dt>
+                  <dd>{{ task.deadline | date: 'dd/MM/yyyy' }}</dd>
+                </div>
+                <div>
+                  <dt>Responsável</dt>
+                  <dd>{{ getContactName(task.responsibleContactId) }}</dd>
+                </div>
+              </dl>
+
+              <label class="kanban-card__status-label" [for]="'status-' + task.id">Status</label>
+              <select
+                class="status-select status-select--{{ task.status }}"
+                [id]="'status-' + task.id"
+                [ngModel]="task.status"
+                (ngModelChange)="onStatusChange(task.id, $event)"
+                draggable="false"
+              >
+                @for (option of columns; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            </article>
+          } @empty {
+            <p class="kanban-column__empty">Solte uma tarefa aqui ou crie uma nova.</p>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

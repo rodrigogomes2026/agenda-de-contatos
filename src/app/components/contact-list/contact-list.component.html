@@ -1,0 +1,118 @@
+<section class="contact-list">
+  <header class="list-header">
+    <div class="panel-header panel-header--inline">
+      <div class="panel-header__icon">
+        <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+      </div>
+      <div class="panel-header__text">
+        <div class="list-header__title-row">
+          <h2>Lista de contatos</h2>
+          <span class="badge">{{ contacts.length }}</span>
+        </div>
+        <p>
+          {{ contacts.length === 1 ? '1 contato cadastrado' : contacts.length + ' contatos cadastrados' }}
+        </p>
+      </div>
+    </div>
+
+    @if (contacts.length > 0) {
+      <button type="button" class="btn btn-danger-outline" (click)="removeAll.emit()">
+        <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
+        Excluir todos
+      </button>
+    }
+  </header>
+
+  @if (contacts.length === 0) {
+    <div class="empty-state">
+      <span class="empty-state__icon material-symbols-outlined" aria-hidden="true">contact_page</span>
+      <p>Nenhum contato cadastrado</p>
+      <span>Use o formulário ao lado para adicionar o primeiro contato da sua agenda.</span>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Contato</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th class="actions-col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (contact of paginatedContacts; track contact.id) {
+            <tr [class.editing]="contact.id === editingContactId">
+              <td>
+                <div class="contact-cell">
+                  <span class="avatar">{{ getInitials(contact.name) }}</span>
+                  <span class="contact-name">{{ contact.name }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="contact-phone">{{ contact.phone }}</span>
+              </td>
+              <td>
+                <a class="contact-email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+              </td>
+              <td class="actions-cell">
+                <button
+                  type="button"
+                  class="btn btn-icon btn-secondary"
+                  title="Editar"
+                  (click)="edit.emit(contact)"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-icon btn-danger"
+                  title="Excluir"
+                  (click)="remove.emit(contact.id)"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (showPagination) {
+      <nav class="pagination" aria-label="Paginação de contatos">
+        <p class="pagination__info">
+          Exibindo <strong>{{ rangeStart }}-{{ rangeEnd }}</strong> de <strong>{{ contacts.length }}</strong>
+        </p>
+
+        <div class="pagination__controls">
+          <button
+            type="button"
+            class="btn btn-secondary pagination__btn"
+            [disabled]="currentPage === 1"
+            (click)="previousPage()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+            Anterior
+          </button>
+
+          <span class="pagination__pages">
+            Página {{ currentPage }} de {{ totalPages }}
+          </span>
+
+          <button
+            type="button"
+            class="btn btn-secondary pagination__btn"
+            [disabled]="currentPage === totalPages"
+            (click)="nextPage()"
+          >
+            Próxima
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </nav>
+    }
+  }
+</section>

@@ -1,0 +1,19 @@
+<div class="contacts-page">
+  <section class="panel form-panel">
+    <app-contact-form
+      [editingContact]="editingContact"
+      (save)="onSave($event)"
+      (cancelEdit)="onCancelEdit()"
+    />
+  </section>
+
+  <section class="panel list-panel">
+    <app-contact-list
+      [contacts]="contacts()"
+      [editingContactId]="editingContact?.id ?? null"
+      (edit)="onEdit($event)"
+      (remove)="onRemove($event)"
+      (removeAll)="onRemoveAll()"
+    />
+  </section>
+</div>

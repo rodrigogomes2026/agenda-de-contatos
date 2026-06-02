@@ -1,0 +1,90 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="submit()">
+  <header class="panel-header">
+    <div class="panel-header__icon">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ isEditing ? 'edit' : 'add_task' }}
+      </span>
+    </div>
+    <div class="panel-header__text">
+      <h2>{{ isEditing ? 'Editar tarefa' : 'Nova tarefa' }}</h2>
+      <p>{{ isEditing ? 'Atualize os dados da tarefa selecionada.' : 'Preencha os campos para cadastrar uma nova tarefa.' }}</p>
+    </div>
+  </header>
+
+  <div class="field">
+    <label for="title">Título</label>
+    <input id="title" type="text" formControlName="title" placeholder="Ex.: Revisar proposta comercial" />
+    @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <span class="error">Informe o título.</span>
+    }
+    @if (form.controls.title.touched && form.controls.title.hasError('minlength')) {
+      <span class="error">O título deve ter pelo menos 2 caracteres.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="description">Descrição</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      rows="4"
+      placeholder="Descreva os detalhes da tarefa"
+    ></textarea>
+    @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+      <span class="error">Informe a descrição.</span>
+    }
+    @if (form.controls.description.touched && form.controls.description.hasError('minlength')) {
+      <span class="error">A descrição deve ter pelo menos 3 caracteres.</span>
+    }
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="deadline">Prazo</label>
+      <input id="deadline" type="date" formControlName="deadline" />
+      @if (form.controls.deadline.touched && form.controls.deadline.hasError('required')) {
+        <span class="error">Informe o prazo.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="responsible">Responsável</label>
+    <select id="responsible" formControlName="responsibleContactId" [disabled]="!hasContacts">
+      <option value="">Selecione um contato</option>
+      @for (contact of contacts; track contact.id) {
+        <option [value]="contact.id">{{ contact.name }}</option>
+      }
+    </select>
+    @if (!hasContacts) {
+      <span class="hint">Cadastre contatos na página de Contatos para atribuir um responsável.</span>
+    }
+    @if (form.controls.responsibleContactId.touched && form.controls.responsibleContactId.hasError('required')) {
+      <span class="error">Selecione o responsável.</span>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary" [disabled]="!hasContacts && !isEditing">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ isEditing ? 'save' : 'add_task' }}
+      </span>
+      {{ isEditing ? 'Salvar alterações' : 'Adicionar tarefa' }}
+    </button>
+    @if (isEditing) {
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        Cancelar
+      </button>
+    }
+  </div>
+</form>
