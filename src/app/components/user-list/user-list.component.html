@@ -1,0 +1,103 @@
+<section class="user-list">
+  <header class="list-header">
+    <div class="panel-header panel-header--inline">
+      <div class="panel-header__icon">
+        <span class="material-symbols-outlined" aria-hidden="true">group</span>
+      </div>
+      <div class="panel-header__text">
+        <div class="list-header__title-row">
+          <h2>Usuários cadastrados</h2>
+          <span class="badge">{{ users.length }}</span>
+        </div>
+        <p>Gerencie acesso, senhas e status dos usuários.</p>
+      </div>
+    </div>
+  </header>
+
+  @if (users.length === 0) {
+    <div class="empty-state">
+      <p>Nenhum usuário cadastrado.</p>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Usuário</th>
+            <th>Perfil</th>
+            <th>Status</th>
+            <th class="actions-col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr>
+              <td>
+                <div class="user-cell">
+                  <span class="avatar">{{ user.username.charAt(0).toUpperCase() }}</span>
+                  <span class="user-name">{{ user.username }}</span>
+                </div>
+              </td>
+              <td>
+                @if (user.isAdmin) {
+                  <span class="role-badge role-badge--admin">Administrador</span>
+                } @else {
+                  <span class="role-badge">Usuário</span>
+                }
+              </td>
+              <td>
+                @if (user.blocked) {
+                  <span class="status-badge status-badge--blocked">Bloqueado</span>
+                } @else {
+                  <span class="status-badge status-badge--active">Ativo</span>
+                }
+              </td>
+              <td class="actions-cell">
+                @if (editingPasswordUserId === user.id) {
+                  <div class="password-edit">
+                    <input
+                      type="password"
+                      [(ngModel)]="newPassword"
+                      placeholder="Nova senha"
+                      aria-label="Nova senha"
+                    />
+                    <button type="button" class="btn btn-icon btn-primary" (click)="submitPasswordChange(user.id)">
+                      <span class="material-symbols-outlined" aria-hidden="true">save</span>
+                      Salvar
+                    </button>
+                    <button type="button" class="btn btn-icon btn-secondary" (click)="cancelPasswordEdit()">
+                      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                  </div>
+                } @else {
+                  <button type="button" class="btn btn-icon btn-secondary" (click)="startPasswordEdit(user)">
+                    <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                    Senha
+                  </button>
+
+                  @if (!user.isAdmin) {
+                    <button
+                      type="button"
+                      class="btn btn-icon btn-secondary"
+                      (click)="toggleBlock.emit(user.id)"
+                    >
+                      <span class="material-symbols-outlined" aria-hidden="true">
+                        {{ user.blocked ? 'lock_open' : 'lock' }}
+                      </span>
+                      {{ user.blocked ? 'Desbloquear' : 'Bloquear' }}
+                    </button>
+
+                    <button type="button" class="btn btn-icon btn-danger" (click)="remove.emit(user.id)">
+                      <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                      Excluir
+                    </button>
+                  }
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

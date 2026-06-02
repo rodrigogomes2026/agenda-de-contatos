@@ -1,0 +1,87 @@
+<div class="dashboard-page">
+  <header class="dashboard-header panel">
+    <div class="panel-header panel-header--inline">
+      <div class="panel-header__icon">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+      </div>
+      <div class="panel-header__text">
+        <h2>Dashboard</h2>
+        <p>Visão geral das estatísticas de contatos e tarefas.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard-summary">
+    <article class="panel summary-card">
+      <div class="summary-card__icon summary-card__icon--contacts">
+        <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+      </div>
+      <div>
+        <p class="summary-card__value">{{ totalContacts }}</p>
+        <p class="summary-card__label">Contatos</p>
+      </div>
+    </article>
+
+    <article class="panel summary-card">
+      <div class="summary-card__icon summary-card__icon--tasks">
+        <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+      </div>
+      <div>
+        <p class="summary-card__value">{{ totalTasks }}</p>
+        <p class="summary-card__label">Tarefas</p>
+      </div>
+    </article>
+
+    <article class="panel summary-card">
+      <div class="summary-card__icon summary-card__icon--doing">
+        <span class="material-symbols-outlined" aria-hidden="true">pending</span>
+      </div>
+      <div>
+        <p class="summary-card__value">{{ inProgressTasks }}</p>
+        <p class="summary-card__label">Em andamento</p>
+      </div>
+    </article>
+
+    <article class="panel summary-card">
+      <div class="summary-card__icon summary-card__icon--done">
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+      </div>
+      <div>
+        <p class="summary-card__value">{{ completedTasks }}</p>
+        <p class="summary-card__label">Concluídas</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="dashboard-charts">
+    <article class="panel chart-card">
+      <header class="chart-card__header">
+        <h3>Tarefas por status</h3>
+        <p>Distribuição entre To Do, Fazendo e Concluído.</p>
+      </header>
+      <div class="chart-card__canvas">
+        <canvas #statusChartCanvas aria-label="Gráfico de tarefas por status"></canvas>
+      </div>
+    </article>
+
+    <article class="panel chart-card">
+      <header class="chart-card__header">
+        <h3>Contatos com tarefas</h3>
+        <p>Contatos que possuem ou não tarefas atribuídas.</p>
+      </header>
+      <div class="chart-card__canvas">
+        <canvas #contactsChartCanvas aria-label="Gráfico de contatos com tarefas"></canvas>
+      </div>
+    </article>
+
+    <article class="panel chart-card chart-card--wide">
+      <header class="chart-card__header">
+        <h3>Tarefas por contato</h3>
+        <p>Quantidade de tarefas atribuídas a cada responsável.</p>
+      </header>
+      <div class="chart-card__canvas chart-card__canvas--wide">
+        <canvas #tasksPerContactChartCanvas aria-label="Gráfico de tarefas por contato"></canvas>
+      </div>
+    </article>
+  </section>
+</div>

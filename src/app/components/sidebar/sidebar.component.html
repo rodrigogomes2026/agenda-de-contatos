@@ -1,26 +1,41 @@
 <nav class="sidebar" aria-label="Menu principal">
-  <div class="sidebar__brand">
-    <span class="sidebar__brand-icon material-symbols-outlined" aria-hidden="true">contacts</span>
-    <div>
-      <p class="sidebar__brand-name">Agenda</p>
-      <p class="sidebar__brand-subtitle">Contatos</p>
+  <div class="sidebar__content">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-icon material-symbols-outlined" aria-hidden="true">contacts</span>
+      <div>
+        <p class="sidebar__brand-name">Agenda</p>
+        <p class="sidebar__brand-subtitle">Contatos</p>
+      </div>
     </div>
+
+    <p class="sidebar__title">Navegação</p>
+
+    <ul class="sidebar__list">
+      @for (item of visibleMenuItems; track item.route) {
+        <li>
+          <a
+            class="sidebar__link"
+            [routerLink]="item.route"
+            routerLinkActive="sidebar__link--active"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
   </div>
 
-  <p class="sidebar__title">Navegação</p>
-
-  <ul class="sidebar__list">
-    @for (item of menuItems; track item.route) {
-      <li>
-        <a
-          class="sidebar__link"
-          [routerLink]="item.route"
-          routerLinkActive="sidebar__link--active"
-        >
-          <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
-          {{ item.label }}
-        </a>
-      </li>
+  <footer class="sidebar__footer">
+    @if (currentUser()) {
+      <p class="sidebar__user">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+        {{ currentUser() }}
+      </p>
     }
-  </ul>
+    <button type="button" class="sidebar__logout" (click)="logout()">
+      <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+      Sair
+    </button>
+  </footer>
 </nav>

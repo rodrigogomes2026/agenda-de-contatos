@@ -1,0 +1,53 @@
+<div class="login-page">
+  <section class="login-card">
+    <header class="login-card__header">
+      <div class="login-card__icon" aria-hidden="true">
+        <span class="material-symbols-outlined">contacts</span>
+      </div>
+      <h1>Agenda de Contatos</h1>
+      <p>Entre com suas credenciais para acessar o sistema.</p>
+    </header>
+
+    <form class="login-form" [formGroup]="form" (ngSubmit)="submit()">
+      @if (loginError) {
+        <div class="login-form__error" role="alert">
+          <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          Usuário ou senha inválidos.
+        </div>
+      }
+
+      <div class="field">
+        <label for="username">Usuário</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Digite seu usuário"
+          autocomplete="username"
+        />
+        @if (form.controls.username.touched && form.controls.username.hasError('required')) {
+          <span class="error">Informe o usuário.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Digite sua senha"
+          autocomplete="current-password"
+        />
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <span class="error">Informe a senha.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary login-form__submit">
+        <span class="material-symbols-outlined" aria-hidden="true">login</span>
+        Entrar
+      </button>
+    </form>
+  </section>
+</div>

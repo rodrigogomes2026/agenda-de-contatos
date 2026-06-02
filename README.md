@@ -17,7 +17,23 @@ npm install
 npm start
 ```
 
-Acesse [http://localhost:4200](http://localhost:4200) no navegador.
+Depois abra no navegador:
+
+- **Safari (recomendado):** [http://127.0.0.1:4200/login](http://127.0.0.1:4200/login)
+- **Outros navegadores:** [http://localhost:4200/login](http://localhost:4200/login)
+
+> **Importante:** não abra o arquivo `index.html` diretamente pelo Finder. A aplicação precisa estar rodando com `npm start`.
+
+### Login
+
+- **Usuário:** `admin`
+- **Senha:** `123456`
+
+### Safari não abre?
+
+1. Confirme que o terminal exibe `Application bundle generation complete` após `npm start`
+2. Use `http://127.0.0.1:4200/login` em vez de `localhost`
+3. Não use `https://` — o servidor local usa apenas `http://`
 
 ## Build de produção
 

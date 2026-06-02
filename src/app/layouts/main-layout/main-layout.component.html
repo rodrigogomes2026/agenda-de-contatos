@@ -1,0 +1,100 @@
+<div class="app-shell">
+  <app-sidebar />
+
+  <div class="app-main-area">
+    <header class="app-header">
+      <div class="app-header__content">
+        <div>
+          <p class="app-header__eyebrow">Gestão de contatos</p>
+          <h1>Agenda de Contatos</h1>
+        </div>
+
+        @if (currentUser()) {
+          <button
+            type="button"
+            class="app-header__user"
+            aria-label="Alterar senha do usuário logado"
+            (click)="openPasswordModal()"
+          >
+            <span class="app-header__avatar">{{ getUserInitial() }}</span>
+            <div class="app-header__user-info">
+              <span class="app-header__user-label">Usuário logado</span>
+              <span class="app-header__user-name">{{ currentUser() }}</span>
+            </div>
+            <span class="material-symbols-outlined app-header__user-action" aria-hidden="true">key</span>
+          </button>
+        }
+      </div>
+    </header>
+
+    <main class="app-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+@if (showPasswordModal) {
+  <div class="password-modal" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+    <div class="password-modal__backdrop" (click)="closePasswordModal()"></div>
+
+    <div class="password-modal__content">
+      <header class="password-modal__header">
+        <h2 id="password-modal-title">Alterar senha</h2>
+        <button type="button" class="password-modal__close" aria-label="Fechar" (click)="closePasswordModal()">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <p class="password-modal__subtitle">Usuário: <strong>{{ currentUser() }}</strong></p>
+
+      @if (passwordError) {
+        <div class="password-modal__message password-modal__message--error" role="alert">
+          {{ passwordError }}
+        </div>
+      }
+
+      @if (passwordSuccess) {
+        <div class="password-modal__message password-modal__message--success" role="status">
+          Senha alterada com sucesso!
+        </div>
+      }
+
+      <form class="password-modal__form" [formGroup]="passwordForm" (ngSubmit)="submitPasswordChange()">
+        <div class="field">
+          <label for="currentPassword">Senha atual</label>
+          <input id="currentPassword" type="password" formControlName="currentPassword" autocomplete="current-password" />
+          @if (passwordForm.controls.currentPassword.touched && passwordForm.controls.currentPassword.hasError('required')) {
+            <span class="error">Informe a senha atual.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="newPassword">Nova senha</label>
+          <input id="newPassword" type="password" formControlName="newPassword" autocomplete="new-password" />
+          @if (passwordForm.controls.newPassword.touched && passwordForm.controls.newPassword.hasError('required')) {
+            <span class="error">Informe a nova senha.</span>
+          }
+          @if (passwordForm.controls.newPassword.touched && passwordForm.controls.newPassword.hasError('minlength')) {
+            <span class="error">A senha deve ter pelo menos 6 caracteres.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirmar nova senha</label>
+          <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password" />
+          @if (passwordForm.touched && passwordForm.hasError('passwordMismatch')) {
+            <span class="error">As senhas não coincidem.</span>
+          }
+        </div>
+
+        <div class="password-modal__actions">
+          <button type="button" class="btn btn-secondary" (click)="closePasswordModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
+            Salvar senha
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

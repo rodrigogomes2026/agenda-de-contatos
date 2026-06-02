@@ -1,0 +1,17 @@
+<div class="users-page">
+  <section class="panel form-panel">
+    @if (formError) {
+      <div class="users-page__error" role="alert">{{ formError }}</div>
+    }
+    <app-user-form (save)="onAddUser($event)" />
+  </section>
+
+  <section class="panel list-panel">
+    <app-user-list
+      [users]="users()"
+      (changePassword)="onChangePassword($event)"
+      (toggleBlock)="onToggleBlock($event)"
+      (remove)="onRemove($event)"
+    />
+  </section>
+</div>

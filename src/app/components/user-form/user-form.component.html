@@ -1,0 +1,41 @@
+<form class="user-form" [formGroup]="form" (ngSubmit)="submit()">
+  <header class="panel-header">
+    <div class="panel-header__icon">
+      <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+    </div>
+    <div class="panel-header__text">
+      <h2>Novo usuário</h2>
+      <p>Cadastre um novo usuário para acessar a aplicação.</p>
+    </div>
+  </header>
+
+  <div class="field">
+    <label for="username">Usuário</label>
+    <input id="username" type="text" formControlName="username" placeholder="Ex.: joao.silva" />
+    @if (form.controls.username.touched && form.controls.username.hasError('required')) {
+      <span class="error">Informe o usuário.</span>
+    }
+    @if (form.controls.username.touched && form.controls.username.hasError('minlength')) {
+      <span class="error">O usuário deve ter pelo menos 3 caracteres.</span>
+    }
+    @if (form.controls.username.touched && form.controls.username.hasError('pattern')) {
+      <span class="error">Use apenas letras, números, ponto, hífen ou underline.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="password">Senha</label>
+    <input id="password" type="password" formControlName="password" placeholder="Mínimo 6 caracteres" />
+    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+      <span class="error">Informe a senha.</span>
+    }
+    @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+      <span class="error">A senha deve ter pelo menos 6 caracteres.</span>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+    Adicionar usuário
+  </button>
+</form>
